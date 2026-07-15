@@ -1,0 +1,476 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&display=swap');
+
+/* Override global shell styles from index.css */
+#root {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  border: none;
+  text-align: left;
+  min-height: 100svh;
+}
+
+.nexus-app {
+  --nexus-bg: #151417;
+  --nexus-text: #edeae3;
+  --nexus-muted: #8b8790;
+  --nexus-user-accent: rgba(232, 163, 61, 0.4);
+  --nexus-accent: #e8a33d;
+  --nexus-card-bg: #1c1b1f;
+  --nexus-card-border: #2a2830;
+  --nexus-accent-glow: rgba(232, 163, 61, 0.25);
+  --nexus-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  background: var(--nexus-bg);
+  color: var(--nexus-text);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* Wordmark */
+
+.nexus-wordmark {
+  position: fixed;
+  top: 20px;
+  left: 24px;
+  z-index: 10;
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--nexus-muted);
+}
+
+/* Messages */
+
+.nexus-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 56px 24px 160px;
+}
+
+.nexus-messages-inner {
+  max-width: 750px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.nexus-message {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nexus-message--enter {
+  animation: nexus-message-enter 200ms ease-out both;
+}
+
+@keyframes nexus-message-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.nexus-message-label {
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--nexus-muted);
+}
+
+.nexus-message--assistant .nexus-message-content {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--nexus-text);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.nexus-message--user {
+  align-items: flex-end;
+}
+
+.nexus-message--user .nexus-message-label {
+  text-align: right;
+}
+
+.nexus-message--user .nexus-message-content {
+  max-width: 70%;
+  padding-left: 12px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--nexus-text);
+  text-align: right;
+  border-left: 2px solid var(--nexus-user-accent);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.nexus-messages-anchor {
+  height: 1px;
+  flex-shrink: 0;
+}
+
+@keyframes nexus-dot-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(232, 163, 61, 0.5);
+  }
+  50% {
+    opacity: 0.75;
+    box-shadow: 0 0 6px 2px rgba(232, 163, 61, 0.35);
+  }
+}
+
+/* Input area */
+
+.nexus-input-area {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 16px 24px 24px;
+  background: linear-gradient(to top, var(--nexus-bg) 75%, transparent);
+  pointer-events: none;
+}
+
+.nexus-input-card {
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  max-width: 750px;
+  margin: 0 auto;
+  padding: 12px 14px;
+  background: var(--nexus-card-bg);
+  border: 1px solid var(--nexus-card-border);
+  border-radius: 12px;
+  box-shadow: var(--nexus-shadow);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.nexus-input-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.nexus-input-card:has(.nexus-input:focus) {
+  border-color: var(--nexus-accent);
+  box-shadow: var(--nexus-shadow), 0 0 0 3px var(--nexus-accent-glow);
+}
+
+.nexus-input {
+  flex: 1;
+  min-height: 24px;
+  max-height: 160px;
+  padding: 6px 4px;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--nexus-text);
+  background: transparent;
+  border: none;
+  resize: none;
+  outline: none;
+}
+
+.nexus-input::placeholder {
+  color: var(--nexus-muted);
+}
+
+.nexus-send {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  color: var(--nexus-bg);
+  background: var(--nexus-accent);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: filter 0.15s ease, opacity 0.15s ease;
+}
+
+.nexus-send svg {
+  width: 16px;
+  height: 16px;
+}
+
+.nexus-send:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.nexus-send:focus-visible {
+  outline: 2px solid var(--nexus-accent);
+  outline-offset: 2px;
+}
+
+.nexus-send:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* Controls row (model picker + think toggle) */
+
+.nexus-controls-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 8px;
+}
+
+.nexus-model-picker {
+  position: relative;
+}
+
+.nexus-model-menu {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 140px;
+  padding: 4px;
+  background: var(--nexus-card-bg);
+  border: 1px solid var(--nexus-card-border);
+  border-radius: 8px;
+  box-shadow: var(--nexus-shadow);
+}
+
+.nexus-model-option {
+  padding: 7px 10px;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 12px;
+  color: var(--nexus-muted);
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.nexus-model-option:hover {
+  color: var(--nexus-accent);
+  background: rgba(232, 163, 61, 0.08);
+}
+
+.nexus-model-option:focus-visible {
+  outline: 2px solid var(--nexus-accent);
+  outline-offset: -2px;
+}
+
+.nexus-model-option--active {
+  color: var(--nexus-accent);
+}
+
+.nexus-model-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 0;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 12px;
+  color: var(--nexus-muted);
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.nexus-model-toggle:hover {
+  color: var(--nexus-text);
+}
+
+.nexus-model-toggle:focus-visible {
+  outline: 2px solid var(--nexus-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.nexus-model-dot {
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--nexus-accent);
+  animation: nexus-dot-pulse 2s ease-in-out infinite;
+}
+
+.nexus-model-label {
+  white-space: nowrap;
+}
+
+/* Think mode toggle */
+
+.nexus-think-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  width: auto;
+  height: auto;
+  padding: 2px;
+  color: #8b8790;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  box-shadow: none;
+  cursor: pointer;
+  transition: color 150ms ease, background-color 150ms ease;
+}
+
+.nexus-think-btn svg {
+  width: 17px;
+  height: 17px;
+  display: block;
+  flex-shrink: 0;
+}
+
+.nexus-think-label {
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 12px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.nexus-think-btn:hover:not(.nexus-think-btn--on) {
+  color: var(--nexus-text);
+  background: transparent;
+}
+
+.nexus-think-btn--on,
+.nexus-think-btn--on:hover {
+  color: #e8a33d;
+  background-color: rgba(232, 163, 61, 0.1);
+  border-radius: 6px;
+  padding: 4px 6px;
+}
+
+.nexus-think-btn:focus-visible {
+  outline: 1px solid var(--nexus-muted);
+  outline-offset: 2px;
+}
+
+.nexus-think-btn--on:focus-visible {
+  outline: 2px solid #e8a33d;
+  outline-offset: 2px;
+}
+
+/* Generation status indicator */
+
+.nexus-gen-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  animation: nexus-gen-enter 200ms ease-out both;
+}
+
+@keyframes nexus-gen-enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.nexus-eq-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 16px;
+}
+
+.nexus-eq-bar {
+  width: 3px;
+  height: 4px;
+  background: var(--nexus-accent);
+  border-radius: 1px;
+  animation: nexus-eq-wave 0.6s ease-in-out infinite;
+}
+
+.nexus-gen-status--thinking .nexus-eq-bar {
+  animation-duration: 1.4s;
+}
+
+.nexus-eq-bar:nth-child(1) { animation-delay: 0s; }
+.nexus-eq-bar:nth-child(2) { animation-delay: 0.08s; }
+.nexus-eq-bar:nth-child(3) { animation-delay: 0.16s; }
+.nexus-eq-bar:nth-child(4) { animation-delay: 0.24s; }
+.nexus-eq-bar:nth-child(5) { animation-delay: 0.32s; }
+.nexus-eq-bar:nth-child(6) { animation-delay: 0.4s; }
+.nexus-eq-bar:nth-child(7) { animation-delay: 0.48s; }
+.nexus-eq-bar:nth-child(8) { animation-delay: 0.56s; }
+.nexus-eq-bar:nth-child(9) { animation-delay: 0.64s; }
+.nexus-eq-bar:nth-child(10) { animation-delay: 0.72s; }
+
+@keyframes nexus-eq-wave {
+  0%,
+  100% {
+    height: 4px;
+    opacity: 0.5;
+  }
+  50% {
+    height: 14px;
+    opacity: 1;
+  }
+}
+
+.nexus-gen-label {
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 11px;
+  color: var(--nexus-muted);
+  white-space: nowrap;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+  .nexus-wordmark {
+    top: 16px;
+    left: 16px;
+  }
+
+  .nexus-messages {
+    padding: 48px 16px 160px;
+  }
+
+  .nexus-message--user .nexus-message-content {
+    max-width: 85%;
+  }
+
+  .nexus-input-area {
+    padding: 12px 16px 20px;
+  }
+
+  .nexus-input-card {
+    padding: 10px 12px;
+  }
+
+  .nexus-controls-row {
+    flex-wrap: wrap;
+    gap: 12px 16px;
+  }
+}

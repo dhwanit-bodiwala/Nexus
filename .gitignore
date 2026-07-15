@@ -1,0 +1,20 @@
+# Ollama models (14GB+, never commit)
+ollama-models/
+
+# Python
+backend/venv/
+__pycache__/
+*.pyc
+
+# Node
+frontend/node_modules/
+frontend/dist/
+
+# Editor/OS junk
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Env files (if you ever add API keys/secrets later)
+.env
